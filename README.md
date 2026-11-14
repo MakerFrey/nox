@@ -1,4 +1,4 @@
-![Custom-Nocturna-Project-Logo](additional_documentation_NF/imgs/NocturnaPNG.png)
+![Custom-Nocturna-Project-Logo](docs/images/NocturnaPNG.png)
 
 # Nocturna
 
