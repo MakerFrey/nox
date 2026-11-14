@@ -1,3 +1,19 @@
-robot_state_publisher:
+/**:
   ros__parameters:
-    publish_frequency: 30.0
+    robot_model: "go2_edu_plus_xt16"
+    publish_frequency: 100.0
+
+    # Standing Joint Offsets [rad] (0.0 because standing pose is baked into URDF origins)
+    stand_pose:
+      hip_roll: 0.0
+      thigh_pitch: 0.0
+      calf_pitch: 0.0
+
+    # Extrinsics relative to base_link [x, y, z, roll, pitch, yaw]
+    extrinsics:
+      base_footprint_to_base_link: [0.0, 0.0, 0.320, 0.0, 0.0, 0.0]
+      base_to_imu: [-0.025, 0.0, 0.042, 0.0, 0.0, 0.0]
+      base_to_dock: [-0.010, 0.0, 0.082, 0.0, 0.0, 0.0]
+      dock_to_xt16: [0.090, 0.0, 0.088, 0.0, 0.0, 0.0]
+      base_to_utlidar: [0.285, 0.0, -0.045, 0.0, 0.349066, 0.0]
+      base_to_realsense: [0.295, 0.0, 0.065, 0.0, 0.0, 0.0]

@@ -1,0 +1,15 @@
+/**:
+  ros__parameters:
+    control:
+      cmd_vel_timeout_sec: 0.4
+      auto_stand_on_start: true
+      max_linear_x: 1.5
+      max_linear_y: 0.6
+      max_angular_z: 2.0
+
+    l1_filter:
+      min_range_m: 0.12
+      max_range_m: 15.0
+      # Bounding box around Go2 body/legs in utlidar_lidar frame to exclude self-hits
+      crop_box_min: [-0.55, -0.25, -0.35]
+      crop_box_max: [0.10,  0.25,  0.25]

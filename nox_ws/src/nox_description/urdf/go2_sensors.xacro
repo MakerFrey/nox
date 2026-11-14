@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- 1. Body IMU (frames.base_imu_frame: imu_link) -->
+  <link name="imu_link">
+    <visual><geometry><box size="0.02 0.02 0.01"/></geometry><material name="sensor_blue"/></visual>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="-0.025 0.0 0.042" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 2. Hesai PandarXT-16 3D LiDAR (frames.xt16_frame: xt16_lidar) -->
+  <link name="xt16_mount_link">
+    <visual><origin xyz="0 0 -0.025"/><geometry><box size="0.08 0.08 0.05"/></geometry><material name="go2_silver"/></visual>
+  </link>
+  <joint name="xt16_mount_joint" type="fixed">
+    <parent link="expansion_dock_link"/>
+    <child link="xt16_mount_link"/>
+    <origin xyz="0.090 0.0 0.050" rpy="0 0 0"/>
+  </joint>
+
+  <link name="xt16_lidar">
+    <visual><geometry><cylinder radius="0.051" length="0.076"/></geometry><material name="hesai_black"/></visual>
+    <collision><geometry><cylinder radius="0.051" length="0.076"/></geometry></collision>
+    <inertial><mass value="0.800"/><inertia ixx="0.0009" ixy="0" ixz="0" iyy="0.0009" iyz="0" izz="0.0010"/></inertial>
+  </link>
+  <joint name="xt16_lidar_joint" type="fixed">
+    <parent link="xt16_mount_link"/>
+    <child link="xt16_lidar"/>
+    <origin xyz="0.0 0.0 0.038" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 3. Unitree L1 4D LiDAR + IMU (frames.l1_lidar_frame: utlidar_lidar, frames.l1_imu_frame: utlidar_imu) -->
+  <link name="utlidar_lidar">
+    <visual><geometry><cylinder radius="0.038" length="0.060"/></geometry><material name="hesai_black"/></visual>
+    <collision><geometry><cylinder radius="0.038" length="0.060"/></geometry></collision>
+    <inertial><mass value="0.230"/><inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/></inertial>
+  </link>
+  <joint name="utlidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="utlidar_lidar"/>
+    <origin xyz="0.285 0.0 -0.045" rpy="0 0.349066 0"/>
+  </joint>
+
+  <link name="utlidar_imu"/>
+  <joint name="utlidar_imu_joint" type="fixed">
+    <parent link="utlidar_lidar"/>
+    <child link="utlidar_imu"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 4. Stereo Vision Module (frames.camera_link_frame: realsense_link & camera_optical_frame) -->
+  <link name="realsense_link">
+    <visual><geometry><box size="0.025 0.090 0.025"/></geometry><material name="go2_silver"/></visual>
+    <collision><geometry><box size="0.025 0.090 0.025"/></geometry></collision>
+    <inertial><mass value="0.072"/><inertia ixx="0.00005" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00005"/></inertial>
+  </link>
+  <joint name="realsense_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="realsense_link"/>
+    <origin xyz="0.295 0.0 0.065" rpy="0 0 0"/>
+  </joint>
+
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="realsense_link"/>
+    <child link="camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5707963 0 -1.5707963"/>
+  </joint>
+
+</robot>

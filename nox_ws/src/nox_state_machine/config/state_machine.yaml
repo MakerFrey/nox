@@ -1,0 +1,6 @@
+/**:
+  ros__parameters:
+    mission:
+      loop_patrol: true
+      # Default patrol square in map frame [x1, y1, x2, y2, x3, y3, x4, y4]
+      patrol_waypoints_xy: [1.5, 0.0, 1.5, 1.5, 0.0, 1.5, 0.0, 0.0]

@@ -1,0 +1,40 @@
+<launch>
+  <arg name="run_mode" default="sim"/>
+  <arg name="camera_type" default="realsense"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="global_config" default="$(find-pkg-share nox_perception)/config/perception.yaml"/>
+
+  <!-- Real Hardware Only: Intel RealSense Stereo RGB-D Driver -->
+  <group if="$(eval '\'$(var run_mode)\' == \'real\' and \'$(var camera_type)\' == \'realsense\'')">
+    <node pkg="realsense2_camera" exec="realsense2_camera_node" name="realsense2_camera_node" output="screen">
+      <param name="align_depth.enable" value="true"/>
+      <param name="pointcloud.enable" value="true"/>
+      <param name="enable_color" value="true"/>
+      <param name="enable_depth" value="true"/>
+      <remap from="/camera/color/image_raw" to="/vision/rgb/image_raw"/>
+      <remap from="/camera/aligned_depth_to_color/image_raw" to="/vision/depth/image_rect_raw"/>
+      <remap from="/camera/color/camera_info" to="/vision/camera_info"/>
+      <remap from="/camera/depth/color/points" to="/vision/depth/color/points"/>
+    </node>
+  </group>
+
+  <!-- Real Hardware Only: Luxonis OAK-D Pro Wide (with Active IR Projector) -->
+  <group if="$(eval '\'$(var run_mode)\' == \'real\' and \'$(var camera_type)\' == \'oakd_pro_w\'')">
+    <node pkg="depthai_ros_driver" exec="camera_node" name="oakd_pro_w_node" output="screen">
+      <param name="i_nn_type" value="spatial"/>
+      <param name="i_laser_dot_brightness" value="800"/>
+      <param name="i_floodlight_brightness" value="200"/>
+      <remap from="/oak/rgb/image_raw" to="/vision/rgb/image_raw"/>
+      <remap from="/oak/stereo/image_raw" to="/vision/depth/image_rect_raw"/>
+      <remap from="/oak/rgb/camera_info" to="/vision/camera_info"/>
+    </node>
+  </group>
+
+  <!-- C++20 Spatial AI & 3D Depth Bounding-Box Observer (Runs in both SIM and REAL) -->
+  <node pkg="nox_perception" exec="spatial_ai_observer_node" name="spatial_ai_observer_node" output="screen">
+    <param from="$(var global_config)"/>
+    <param name="system.run_mode" value="$(var run_mode)"/>
+    <param name="system.camera_type" value="$(var camera_type)"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+</launch>

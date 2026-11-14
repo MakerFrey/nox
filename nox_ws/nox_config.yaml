@@ -1,7 +1,26 @@
-nox_config:
-  nox_name: "nocturna"
-  nox_model: ""
-  network_interface: "eth0"
-  mode_slam: ""
-  mode_map: ""
-  mode_route: ""
+/**:
+  ros__parameters:  
+    system:
+      run_mode: "sim"
+      camera_type: "realsense"
+      autonomy_autostart: "false"
+
+    network:
+      network_interface: "eth0"
+      wsl2_host_ip: "192.168.123.99"
+      orin_nx_ip: "192.168.123.18"
+      go2_mcu_ip: "192.168.123.161"
+      hesai_ip: "192.168.123.20"
+      hesai_udp_port: 2368
+
+    frames:
+      map_frame: "map"
+      odom_frame: "odom"
+      base_link_frame: "base_link"
+      base_imu_frame: "imu_link"
+      base_footprint_frame: "base_footprint"
+      xt16_frame: "xt16_lidar"
+      l1_lidar_frame: "utlidar_lidar"
+      l1_imu_frame: "utlidar_imu"
+      camera_link_frame: "realsense_link"
+      camera_optical_frame: "camera_optical_frame"

@@ -1,0 +1,7 @@
+std_msgs/Header header
+string class_label
+int32 class_id
+float32 confidence
+geometry_msgs/Point position_camera_frame
+geometry_msgs/Point position_map_frame
+geometry_msgs/Vector3 bounding_box_scale

@@ -28,3 +28,6 @@ __pycache__/
 .vscode-server/
 .vscode/
 ros2_ws/
+
+vendor/
+UPSTREAM_COMMIT.txt

@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Gazebo High-Contrast Visual Colors -->
+  <gazebo reference="base_link"><material>Gazebo/DarkGrey</material></gazebo>
+  <gazebo reference="expansion_dock_link"><material>Gazebo/Grey</material></gazebo>
+  <gazebo reference="xt16_lidar"><material>Gazebo/FlatBlack</material></gazebo>
+  <gazebo reference="utlidar_lidar"><material>Gazebo/FlatBlack</material></gazebo>
+  <gazebo reference="realsense_link"><material>Gazebo/Blue</material></gazebo>
+
+  <!-- Omnidirectional Quadruped Base Controller (Targets physical root link: base_link) -->
+  <gazebo>
+    <plugin name="go2_planar_move" filename="libgazebo_ros_planar_move.so">
+      <ros>
+        <remapping>cmd_vel:=/cmd_vel</remapping>
+        <remapping>odom:=/go2/leg_odom</remapping>
+      </ros>
+      <update_rate>100.0</update_rate>
+      <publish_rate>100.0</publish_rate>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>false</publish_odom_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+    </plugin>
+  </gazebo>
+
+  <!-- Hesai XT16 3D LiDAR (16-Channel 360 PointCloud2) -->
+  <gazebo reference="xt16_lidar">
+    <sensor type="ray" name="hesai_xt16_sensor">
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <update_rate>10.0</update_rate>
+      <ray>
+        <scan>
+          <horizontal><samples>720</samples><resolution>1</resolution><min_angle>-3.14159265</min_angle><max_angle>3.14159265</max_angle></horizontal>
+          <vertical><samples>16</samples><resolution>1</resolution><min_angle>-0.261799</min_angle><max_angle>0.261799</max_angle></vertical>
+        </scan>
+        <range><min>0.15</min><max>80.0</max><resolution>0.01</resolution></range>
+      </ray>
+      <plugin name="hesai_xt16_controller" filename="libgazebo_ros_ray_sensor.so">
+        <ros><remapping>~/out:=/xt16/lidar_points</remapping></ros>
+        <output_type>sensor_msgs/PointCloud2</output_type>
+        <frame_name>xt16_lidar</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- Unitree L1 4D LiDAR -->
+  <gazebo reference="utlidar_lidar">
+    <sensor type="ray" name="unitree_l1_sensor">
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <update_rate>15.0</update_rate>
+      <ray>
+        <scan>
+          <horizontal><samples>360</samples><resolution>1</resolution><min_angle>-3.14159265</min_angle><max_angle>3.14159265</max_angle></horizontal>
+          <vertical><samples>18</samples><resolution>1</resolution><min_angle>-0.785398</min_angle><max_angle>0.785398</max_angle></vertical>
+        </scan>
+        <range><min>0.05</min><max>20.0</max><resolution>0.01</resolution></range>
+      </ray>
+      <plugin name="unitree_l1_controller" filename="libgazebo_ros_ray_sensor.so">
+        <ros><remapping>~/out:=/utlidar/cloud</remapping></ros>
+        <output_type>sensor_msgs/PointCloud2</output_type>
+        <frame_name>utlidar_lidar</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- Intel RealSense Stereo RGB-D + Live 3D Colored PointCloud -->
+  <gazebo reference="realsense_link">
+    <sensor name="realsense_d435i" type="depth">
+      <always_on>true</always_on>
+      <update_rate>30.0</update_rate>
+      <camera name="realsense">
+        <horizontal_fov>1.5184</horizontal_fov>
+        <image><width>1280</width><height>720</height><format>R8G8B8</format></image>
+        <clip><near>0.10</near><far>10.0</far></clip>
+      </camera>
+      <plugin name="realsense_driver" filename="libgazebo_ros_camera.so">
+        <ros>
+          <remapping>realsense/image_raw:=/vision/rgb/image_raw</remapping>
+          <remapping>realsense/depth/image_raw:=/vision/depth/image_rect_raw</remapping>
+          <remapping>realsense/camera_info:=/vision/camera_info</remapping>
+          <remapping>realsense/depth/camera_info:=/vision/depth/camera_info</remapping>
+          <remapping>realsense/points:=/vision/depth/color/points</remapping>
+        </ros>
+        <camera_name>realsense</camera_name>
+        <frame_name>camera_optical_frame</frame_name>
+        <hack_baseline>0.05</hack_baseline>
+        <min_depth>0.10</min_depth>
+        <max_depth>10.0</max_depth>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- Body IMU & L1 IMU Plugins -->
+  <gazebo reference="imu_link">
+    <sensor name="body_imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>200.0</update_rate>
+      <plugin name="body_imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+        <ros><remapping>~/out:=/go2/body_imu</remapping></ros>
+        <frame_name>imu_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="utlidar_imu">
+    <sensor name="l1_imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>200.0</update_rate>
+      <plugin name="l1_imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+        <ros><remapping>~/out:=/utlidar/imu</remapping></ros>
+        <frame_name>utlidar_imu</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>

@@ -1,0 +1,9 @@
+geometry_msgs/Point[] waypoints
+bool enable_loop_patrol
+---
+bool mission_completed
+uint32 waypoint_reached
+---
+uint32 current_waypoint_index
+float32 distance_to_goal
+string status_text

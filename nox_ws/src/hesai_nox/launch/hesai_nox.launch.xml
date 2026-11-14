@@ -1,0 +1,11 @@
+<launch>
+  <arg name="run_mode" default="sim"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="global_config" default="$(find-pkg-share hesai_nox)/config/hesai_nox.yaml"/>
+
+  <node pkg="hesai_nox" exec="hesai_xt16_node" name="hesai_xt16_node" output="screen">
+    <param from="$(var global_config)"/>
+    <param name="system.run_mode" value="$(var run_mode)"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+</launch>
