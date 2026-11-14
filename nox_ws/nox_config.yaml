@@ -1,0 +1,7 @@
+nox_config:
+  nox_name: "nocturna"
+  nox_model: ""
+  network_interface: "eth0"
+  mode_slam: ""
+  mode_map: ""
+  mode_route: ""
