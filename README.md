@@ -5,67 +5,44 @@
 Nocturna is the cutting edge of intelligent robotics platform development programmed to monitor against diurnal bias.
 By deploying an autonomous fleet of Nox in areas traditionally challenging to monitor nocturnal activities or behavior changes, we are able to provide enhanced introspection that traditional methods struggle to provide.
 
-## Preview
+## Contents
 
-<!--  Preview section with images and captions-->
+- [Preview Nox](#preview-nox)
+- [Nox Platform](#nox-platform)
+- [Nox Network](#nox-network)
+- [Getting Started: Host](#getting-started-host)
+- [Getting Started: Unitree Jetson](#getting-started-unitree-jetson)
+- [Safety](#safety)
+- [Third-Party Notice](#third-party-notice)
+- [Contributors](#contributors)
 
-## Features
+## Preview Nox
 
-### Robot Platform
+<!-- section -->
 
-- __Unitree Go2 EDU XT-16__ Quadruped legged locomotion platform with hardware and control interface.
-- <!-- continue list-->
+## Nox Platform 
 
-### Sensor Suite
+<!-- section -->
 
-- <!-- continue list-->
-  
-### Perception
+## Nox Network
 
-- <!-- continue list-->
+<!-- section -->
 
-### Navigation & Mapping
+## Getting Started: Host
 
-- <!-- continue list-->
+<!-- section -->
 
-### System Management & Monitoring
+## Getting Started: Unitree Jetson
 
-- <!-- continue list-->
-
-### Network & UX
-
-- <!-- continue list-->
-
-## General Structure
-
-```text
-nox/                                             
-├── nox_ws/                         # Software Workspace
-|   └── src/                        
-|       ├── nox_bringup/            # System launch
-|       ├── nox_description/        # Visiual & Models 
-|       ├── nox_interfaces/         # Custom ROS 2 msgs, srvs, actions
-|       ├── nox_localization/       # SLAM & Pose Estimation
-|       ├── nox_navigation/         # Autonmous Nav & Obstacle Avoidance
-|       ├── nox_state_machine/      # Node Lifecycle Management
-|       ├── nox_perception/         # Stereovision Depth & AI
-|       ├── go2_nox/                # Go2 packages
-|       └── hesai_nox/              # Hesai XT-16 packages
-├── hardware/                       # 3D CAD files
-└── docs/                           # Additional Documentation
-```
-
-## Installation Instructions
-
-- <!-- to be written-->
+<!-- section -->
 
 ## Safety
 
-- <!-- to be written-->
+<!-- section -->
 
 ## Third-Party Notice
 
-- <!-- to be written-->
+<!-- section -->
 
 ## Contributor
 
