@@ -44,6 +44,6 @@ By deploying an autonomous fleet of Nox in areas traditionally challenging to mo
 
 <!-- section -->
 
-## Contributor
+## Contributors
 
 [Nicolas Frey](https://github.com/MakerFrey)
