@@ -1,4 +1,0 @@
-uint8 target_mode
----
-bool success
-string message
